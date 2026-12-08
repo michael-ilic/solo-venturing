@@ -8,6 +8,12 @@ fi
 
 dir=$1
 name=$2
+case $name in
+  *[[:cntrl:]]*)
+    echo "refusing: the venture name must be one line without control characters." >&2
+    exit 64
+    ;;
+esac
 skill_dir=$(cd "$(dirname "$0")/.." && pwd)
 assets="$skill_dir/assets"
 today=$(date +%F)
